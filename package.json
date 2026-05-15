@@ -1,0 +1,19 @@
+{
+  "name": "pi-chrome-devtools",
+  "version": "0.1.0",
+  "description": "Pi extension bridging Chrome DevTools MCP — full browser automation, network/console capture, DOM inspection, and performance tracing.",
+  "type": "module",
+  "keywords": ["pi-package", "chrome-devtools", "mcp", "browser-automation"],
+  "pi": {
+    "extensions": ["./src/index.ts"],
+    "skills": ["./skills"]
+  },
+  "dependencies": {
+    "chrome-devtools-mcp": "^0.26.0",
+    "typebox": "*"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "bundledDependencies": ["chrome-devtools-mcp"]
+}
