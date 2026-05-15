@@ -85,23 +85,18 @@ export default function (pi: ExtensionAPI) {
           if (result.isError) {
             const errorText = result.content.map((c) => (c.type === "text" ? c.text : "[image]")).join("\n");
             return {
-              content: [{ type: "text", text: `MCP tool error: ${errorText}` }],
-              details: { isError: true },
+              content: [{ type: "text" as const, text: `MCP tool error: ${errorText}` }],
+              details: { isError: true as const },
             };
           }
 
-          return {
-            content: result.content.map((c) => {
-              if (c.type === "image") {
-                return {
-                  type: "image" as const,
-                  source: { type: "base64" as const, mediaType: c.mimeType, data: c.data },
-                };
-              }
-              return { type: "text" as const, text: c.text };
-            }),
-            details: {},
-          };
+          const content = result.content.map((c) => {
+            if (c.type === "image") {
+              return { type: "image" as const, data: c.data, mimeType: c.mimeType };
+            }
+            return { type: "text" as const, text: c.text };
+          });
+          return { content, details: {} } as any;
         },
       });
 
@@ -148,7 +143,7 @@ export default function (pi: ExtensionAPI) {
       try {
         await client.ensureRunning();
         await registerTools();
-        ctx.ui.notify("Chrome DevTools MCP connected — tools registered", "success");
+        ctx.ui.notify("Chrome DevTools MCP connected — tools registered", "info");
       } catch (err: any) {
         ctx.ui.notify(`Connection failed: ${err.message}`, "error");
       }
